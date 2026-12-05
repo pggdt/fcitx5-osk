@@ -766,5 +766,6 @@ fn listen(output_context: &OutputContext) -> Result<impl Future<Output = Result<
         // we should not use blocking_dispatch here. because layershellev uses blocking_dispatch, if we use blocking_dispatch it will freeze the eventloop of layershellev
         std::future::poll_fn(|cx| event_queue.poll_dispatch_pending(cx, &mut output_listener))
             .await?;
+            Ok(())
     })
 }
